@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Secret Santa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm family Christmas card, gentle and clear for all ages
+   IDEA: a card on the mantelpiece under a string of fairy lights
+   PICTURE: a fairy-light garland over deep green with drifting snowflakes
+   COLOUR and TYPE: deep green, burgundy, gold, cream; Playfair Display + Nunito Sans
+   LAYOUT: green hero with stats, then your name/assignment/wishlist, rules, organiser */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f1e3,#0c1f17);--card:light-dark(#fffbf2,#12291f);--ink:light-dark(#1c2620,#f4ecda);
+--muted:light-dark(#5d6259,#bdb6a2);--line:light-dark(#e3d7b9,#27483a);
+--green:#123f2c;--green2:light-dark(#1b5a3f,#3c8c66);--berry:light-dark(#7c1d2b,#e07483);--berryBg:#7c1d2b;
+--gold:#c9a24a;--goldInk:light-dark(#86661c,#e2c06d);--cream:#f7f1e3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(24px,3vw,30px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#1d5a3f 0%,var(--green) 55%,#0b2a1d 100%);color:var(--cream);overflow:hidden;padding:0 max(5vw,16px) clamp(32px,5vw,60px)}
+.garland{display:block;width:100%;height:110px;margin:0 auto}
+.flakes{position:absolute;inset:0;pointer-events:none}
+.flakes svg{position:absolute;opacity:.18;animation:drift 14s linear infinite}
+.hero-in{position:relative;max-width:820px;margin:0 auto;text-align:center}
+.hero .sub{color:var(--gold);font-weight:700;margin:0 0 6px;font-size:17px}
+h1{font-size:clamp(34px,6.4vw,58px);color:#f3d98c;letter-spacing:.01em}
+.welcome{font-size:clamp(17px,2.2vw,20px);max-width:620px;margin:0 auto 26px;color:#efe7d3}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:680px;margin:0 auto}
+.stat{background:rgba(247,241,227,.08);border:1px solid rgba(201,162,74,.45);border-radius:16px;padding:14px 10px}
+.stat b{display:block;font:700 clamp(26px,4.6vw,38px)/1.1 "Playfair Display",serif;color:#f3d98c;white-space:nowrap}
+.stat span{font-size:14px;color:#e6dcc4}
+.notice{border-radius:14px;padding:14px 16px;margin:0 0 18px;background:light-dark(#f1e6c9,#1d3a2d);border:1px solid var(--line)}
+.notice:empty{display:none}.notice.warn{background:light-dark(#f6dfe2,#3a1d23);border-color:light-dark(#e3b3ba,#6b2c37)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0}
+.namebtn{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Nunito Sans",sans-serif;cursor:pointer;padding:8px}
+.namebtn:hover:not(:disabled){border-color:var(--gold)}
+.namebtn:disabled{opacity:.55;cursor:default}.namebtn small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+.confirm{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:16px;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid var(--green2);background:transparent;color:var(--ink);font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
+.btn.primary{background:var(--green2);color:#fff}
+.btn.berry{background:var(--berryBg);border-color:var(--berryBg);color:#fff}
+.btn.link{border:0;padding:6px 4px;min-height:44px;color:var(--berry);text-decoration:underline}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hello{font-size:20px;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 6px 22px light-dark(rgba(60,40,10,.07),rgba(0,0,0,.3))}
+.assign{border-top:6px solid var(--berryBg)}
+.gift{display:block;margin:6px auto 10px;width:84px;height:84px}
+.reveal-name{font:700 clamp(38px,7vw,56px)/1.05 "Playfair Display",serif;color:var(--berry);text-align:center;margin:4px 0 14px}
+.center{text-align:center}
+.items{list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:10px}
+.items li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.items .t{font-weight:700;font-size:18px}
+.items .d{white-space:pre-wrap;overflow-wrap:anywhere}
+.items a{color:var(--green2);overflow-wrap:anywhere}
+.items .acts{display:flex;gap:6px;margin-top:4px}
+.empty{color:var(--muted);font-style:italic}
+.wishform{display:grid;gap:12px;border-top:1px dashed var(--line);padding-top:16px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,textarea{font:16px "Nunito Sans",sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:light-dark(#fff,#0e2219);color:var(--ink);width:100%}
+input:focus,textarea:focus{border-color:var(--gold)}
+.rules ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;padding:0;list-style:none;margin:12px 0 0}
+.rules li{padding-left:30px;position:relative}
+.rules li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.rules{background:light-dark(#efe5cc,#0f281d)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:s;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 60px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--berryBg);color:#fff;display:grid;place-items:center;font-weight:700}
+.org{border-top:3px double var(--gold)}
+.orglist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.orglist li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ok{color:var(--green2);font-weight:700}.wait{color:var(--muted)}.bad{color:var(--berry);font-weight:700}
+footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:14px}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes drift{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(260px) rotate(120deg)}}
+.bulb{animation:tw 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bulb,.flakes svg{animation:none}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.stats{gap:8px}.stat{padding:12px 4px}.stat span{font-size:13px}.garland{height:80px}}
+.pinrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.pinrow label{flex:1 1 160px}
+.pin{font-size:22px;letter-spacing:.3em;text-align:center;max-width:220px}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}
+.check input{width:22px;height:22px}
+.couples{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.couples span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="garland" id="garland" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="flakes" id="flakes" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="sub">Christmas 2026</p>
+    <h1>🎄 FAMILY SECRET SANTA 🎄</h1>
+    <p class="welcome">“It’s the most wonderful time of the year! Let’s make Christmas extra special with a little mystery, thoughtful gifts and festive fun.”</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>Participants</span></div>
+      <div class="stat"><b>$50</b><span>Gift limit (AUD)</span></div>
+      <div class="stat"><b id="cdNum">–</b><span id="cdLabel">Days until Christmas</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band"><div class="wrap" id="me">
+    <div id="status" class="notice" role="status">Opening the Christmas list…</div>
+
+    <div id="pick" hidden>
+      <h2>Who are you?</h2>
+      <p>Tap your own name. The first time, you’ll choose a secret PIN. Use the same PIN to get back in on any phone, tablet or computer.</p>
+      <div id="pickGrid" class="names"></div>
+      <form id="pinBox" class="confirm" hidden novalidate>
+        <p id="pinTitle" style="margin-top:0;font-size:19px;font-weight:700"></p>
+        <p id="pinHelp" class="muted" style="margin-top:-6px"></p>
+        <div class="pinrow">
+          <label for="pin1"><span id="pin1Label">PIN</span><input id="pin1" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>
+          <label for="pin2" id="pin2Wrap">Type it again<input id="pin2" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>
+        </div>
+        <label class="check" id="rememberRow"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
+        <div class="row"><button id="pinGo" class="btn primary" type="submit">Continue</button><button id="pinBack" class="btn" type="button">Go back</button></div>
+        <p id="pinMsg" class="bad small" role="alert" style="margin:8px 0 0"></p>
+      </form>
+    </div>
+
+    <div id="home" hidden>
+      <p class="hello"><span id="hello"></span> <button id="signOut" class="btn link" type="button">Not you? Switch person</button></p>
+      <div class="grid2" id="homeGrid">
+        <article class="card assign" aria-live="polite">
+          <h2>Your Secret Santa assignment</h2>
+          <div id="assignBody"></div>
+        </article>
+        <article class="card">
+          <h2>Your Christmas wishlist</h2>
+          <p class="muted" style="margin-top:0">Ideas to help whoever drew you. It’s fine to leave it empty for now and come back later.</p>
+          <ul id="wishItems" class="items"></ul>
+          <form id="wishForm" class="wishform" novalidate>
+            <label for="fItem">Gift idea<input id="fItem" maxlength="120" autocomplete="off" placeholder="e.g. Perfume"></label>
+            <label for="fDetails">Details <span class="muted small">colour, size, brand or preferences</span><textarea id="fDetails" maxlength="400" rows="2" placeholder="e.g. Preferred colour: purple"></textarea></label>
+            <label for="fLink">Product link <span class="muted small">optional</span><input id="fLink" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://"></label>
+            <div class="row"><button class="btn primary" id="fSubmit" type="submit">Add to wishlist</button><button class="btn" id="fCancel" type="button" hidden>Cancel edit</button></div>
+            <p id="saveState" class="muted small" role="status" style="margin:0"></p>
+          </form>
+        </article>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band rules"><div class="wrap">
+    <h2>The rules</h2>
+    <ul>
+      <li>Every participant buys one Christmas present for their randomly assigned person.</li>
+      <li>Every participant receives exactly one present.</li>
+      <li>Nobody can draw themselves.</li>
+      <li>Couples can’t draw each other.</li>
+      <li>Each person is assigned to only one giver.</li>
+      <li>Everyone has a different recipient.</li>
+      <li>The spending limit is <strong>$50 AUD</strong> per person, so try to stay within budget.</li>
+      <li>Your Secret Santa’s identity stays a secret until Christmas.</li>
+      <li>Wishlists are suggestions to help the giver, not mandatory shopping lists.</li>
+    </ul>
+    <p style="margin:18px 0 0;font-weight:700">Couples (they won’t draw each other)</p>
+    <div class="couples" id="couples"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick your name</strong><br>Choose a secret PIN the first time. Don’t share it. It’s your key.</li>
+      <li><strong>Fill in your wishlist</strong><br>Add, edit or remove ideas any time, even after the draw.</li>
+      <li><strong>The draw is released</strong><br>When everyone has joined, the organiser runs the draw. It then locks for good.</li>
+      <li><strong>Reveal in private</strong><br>Tap reveal to see who you’re buying for and their wishlist. Come back as often as you like.</li>
+    </ol>
+  </div></section>
+
+  <section class="band org" id="org" hidden><div class="wrap">
+    <h2>Organiser panel</h2>
+    <p class="muted">Only the organiser sees this. It shows who has joined, but never who drew whom. Each assignment is locked so only its giver’s PIN can open it.</p>
+    <ul id="orgList" class="orglist"></ul>
+    <div id="drawBox"></div>
+  </div></section>
+</main>
+<footer>Made with love for the family · Merry Christmas</footer>
+
+<script>
+/* ============ SETUP: paste your Firebase web config between the braces ============ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAcbBi3DUHZedoyH9SPyA-XyUBWWEcLfZ4",
+  authDomain: "secret-santa-54675.firebaseapp.com",
+  projectId: "secret-santa-54675",
+  storageBucket: "secret-santa-54675.firebasestorage.app",
+  messagingSenderId: "301510289552",
+  appId: "1:301510289552:web:d77fe456368f78b044d015"
+};
+/* ================================================================================== */
+{
+const NAMES=["Ciara","Sheldon","Jess","Mum","Darren","Ehlana","Nana","John"];
+const ORGANISER="Ehlana";
+const COUPLES=[["Nana","John"],["Mum","Darren"],["Sheldon","Jess"]];
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c);return e};
+const S={store:null,people:{},peopleLoaded:false,draw:undefined,me:null,myWish:null,revealed:null,recWish:undefined,recUnsub:null,wishUnsub:null,pending:null,editId:null,drawConfirm:false,drawing:false,busy:false};
+$("couples").append(...COUPLES.map(([a,b])=>el("span",{text:`${a} & ${b}`})));
+
+/* ---------- decorations ---------- */
+(()=>{const g=$("garland");const ns="http://www.w3.org/2000/svg";const cols=["#f3d98c","#e0566a","#f7f1e3","#8fd1a8","#c9a24a"];
+ let d="M-20 18";for(let x=-20;x<1220;x+=150)d+=` Q${x+75} 78 ${x+150} 18`;
+ const w=document.createElementNS(ns,"path");w.setAttribute("d",d);w.setAttribute("fill","none");w.setAttribute("stroke","#0a2015");w.setAttribute("stroke-width","3");g.append(w);
+ let i=0;for(let x=-20;x<1220;x+=150){for(const t of [.18,.5,.82]){const px=x+150*t,py=18+2*t*(1-t)*60;const c=cols[i%cols.length];
+  const grp=document.createElementNS(ns,"g");grp.setAttribute("transform",`translate(${px.toFixed(1)} ${py.toFixed(1)})`);
+  grp.innerHTML=`<rect x="-4" y="-2" width="8" height="7" rx="1.5" fill="#3b4a3f"/><circle class="bulb" cx="0" cy="14" r="13" fill="${c}" opacity=".25" style="animation-delay:${(i%5)*.45}s"/><ellipse cx="0" cy="14" rx="6.5" ry="9" fill="${c}"/><ellipse cx="-2" cy="11" rx="2" ry="3" fill="#fff" opacity=".55"/>`;g.append(grp);i++}}
+ const f=$("flakes");const flake=`<svg width="S" height="S" viewBox="-10 -10 20 20"><g stroke="#f7f1e3" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5"/><path d="M-2-7 0-5 2-7M-2 7 0 5 2 7"/></g></svg>`;
+ [[6,20,22],[18,55,14],[30,30,18],[70,25,16],[82,60,24],[92,22,14],[45,70,12],[60,45,20]].forEach(([l,t,s],k)=>{const wrap=document.createElement("div");wrap.innerHTML=flake.replaceAll("S",s);const sv=wrap.firstChild;sv.style.left=l+"%";sv.style.top=t+"%";sv.style.animationDelay=(-k*1.7)+"s";f.append(sv)});
+})();
+function countdown(){const now=new Date();let y=now.getFullYear();const xmas=new Date(y,11,25),end=new Date(y,11,26);
+ if(now>=xmas&&now<end){$("cdNum").textContent="Today!";$("cdLabel").textContent="Merry Christmas";return}
+ const target=now>=end?new Date(y+1,11,25):xmas;const ms=target-now;const days=Math.floor(ms/864e5);
+ if(days>=1){$("cdNum").textContent=days;$("cdLabel").textContent=days===1?"Day until Christmas":"Days until Christmas"}
+ else{const h=Math.ceil(ms/36e5);$("cdNum").textContent=h;$("cdLabel").textContent="Hours until Christmas"}}
+countdown();setInterval(countdown,60000);
+
+/* ---------- crypto ---------- */
+const subtle=crypto.subtle;const RSA={name:"RSA-OAEP",hash:"SHA-256"};const te=new TextEncoder(),td=new TextDecoder();
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rand=n=>crypto.getRandomValues(new Uint8Array(n));const hex=a=>[...a].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function makeKeys(){const k=await subtle.generateKey({...RSA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,["encrypt","decrypt"]);
+ return{pub:await subtle.exportKey("jwk",k.publicKey),priv:await subtle.exportKey("jwk",k.privateKey)}}
+async function seal(pubJwk,obj){const k=await subtle.importKey("jwk",pubJwk,RSA,false,["encrypt"]);return b64(await subtle.encrypt(RSA,k,te.encode(JSON.stringify(obj))))}
+async function unseal(privJwk,s){const k=await subtle.importKey("jwk",privJwk,RSA,false,["decrypt"]);return JSON.parse(td.decode(await subtle.decrypt(RSA,k,unb64(s))))}
+async function pinKey(pin,salt){const base=await subtle.importKey("raw",te.encode(pin),"PBKDF2",false,["deriveKey"]);
+ return subtle.deriveKey({name:"PBKDF2",salt:unb64(salt),iterations:250000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function aesEnc(key,obj){const iv=rand(12);return{iv:b64(iv),ct:b64(await subtle.encrypt({name:"AES-GCM",iv},key,te.encode(JSON.stringify(obj))))}}
+async function aesDec(key,box){return JSON.parse(td.decode(await subtle.decrypt({name:"AES-GCM",iv:unb64(box.iv)},key,unb64(box.ct))))}
+function randInt(n){const lim=Math.floor(4294967296/n)*n;const a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
+function partnerOf(n){const c=COUPLES.find(p=>p.includes(n));return c?c.find(x=>x!==n):null}
+function validDraw(order,p){return p.length===order.length&&new Set(p).size===p.length&&p.every((r,i)=>r!==i&&partnerOf(order[i])!==order[r])}
+function drawPerm(order){for(let t=0;t<100000;t++){const p=[...order.keys()];for(let i=p.length-1;i>0;i--){const j=randInt(i+1);[p[i],p[j]]=[p[j],p[i]]}if(validDraw(order,p))return p}throw new Error("No valid draw found")}
+window.__santaTest={validDraw,drawPerm,NAMES,COUPLES};
+
+/* ---------- storage: Firebase Firestore ---------- */
+async function firebaseStore(cfg){const V="10.14.1";
+ const app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);const fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+ const db=fs.getFirestore(app.initializeApp(cfg));const r=p=>fs.doc(db,p);
+ return{get:async p=>{const s=await fs.getDoc(r(p));return s.exists()?s.data():null},
+  createDoc:(p,data)=>fs.runTransaction(db,async t=>{const s=await t.get(r(p));if(s.exists())throw Object.assign(new Error("exists"),{code:"exists"});t.set(r(p),data)}),
+  set:(p,data)=>fs.setDoc(r(p),data),
+  watch:(p,cb,err)=>fs.onSnapshot(r(p),s=>cb(s.exists()?s.data():null),err),
+  watchCol:(c,cb,err)=>fs.onSnapshot(fs.collection(db,c),s=>{const m={};s.forEach(x=>{m[x.id]=x.data()});cb(m)},err)}}
+
+/* ---------- helpers ---------- */
+const status=(msg,warn)=>{const s=$("status");s.textContent=msg||"";s.classList.toggle("warn",!!warn)};
+const joined=n=>!!S.people[n];
+function saveErr(e){console.error(e);status(e&&/permission/i.test(e.code||e.message||"")?"That change isn’t allowed (the draw may already be locked).":"That didn’t save, probably a connection hiccup. Please try again.",true)}
+function safeLink(u){return typeof u==="string"&&/^https:\/\//i.test(u)?u:null}
+function normLink(raw){let s=(raw||"").trim();if(!s)return"";if(!/^[a-z]+:\/\//i.test(s))s="https://"+s;try{const u=new URL(s);if(u.protocol==="http:")u.protocol="https:";return u.protocol==="https:"?u.href:""}catch{return null}}
+function cleanItems(items){return(Array.isArray(items)?items:[]).filter(it=>it&&typeof it==="object").slice(0,30).map(it=>({id:String(it.id||""),item:String(it.item||""),details:String(it.details||""),link:String(it.link||"")}))}
+function itemNode(it,editable){const link=safeLink(it.link);
+ return el("li",{},el("div",{class:"t",text:it.item||"Gift idea"}),it.details?el("div",{class:"d",text:it.details}):null,
+  link?el("a",{href:link,target:"_blank",rel:"noopener noreferrer",text:"View product ↗"}):null,
+  editable?el("div",{class:"acts"},el("button",{class:"btn link",type:"button",text:"Edit",onclick:()=>startEdit(it.id)}),el("button",{class:"btn link",type:"button",text:"Remove",onclick:()=>removeItem(it.id)})):null)}
+const remember={get(){try{return JSON.parse(localStorage.getItem("santa-me")||"null")}catch{return null}},set(v){try{v?localStorage.setItem("santa-me",JSON.stringify(v)):localStorage.removeItem("santa-me")}catch{}}};
+
+/* ---------- render ---------- */
+function render(){
+ const drawn=!!(S.draw&&S.draw.pairs);
+ $("pick").hidden=!!S.me||!S.peopleLoaded;$("home").hidden=!S.me;
+ if(!S.me&&S.peopleLoaded)renderPick(drawn);
+ if(S.me){$("hello").textContent=S.me.name===ORGANISER?"Hi Ehlana! 🎁 You’re also the organiser (see the panel further down).":`Hi ${S.me.name}! 🎁`;renderAssign(drawn);renderWish()}
+ renderOrg(drawn);
+}
+function renderPick(drawn){const g=$("pickGrid");g.replaceChildren();
+ for(const n of NAMES){const j=joined(n);g.append(el("button",{class:"namebtn",type:"button",disabled:(!j&&drawn)||S.busy,onclick:()=>openPin(n)},n,j?el("small",{text:"joined ✓"}):null))}}
+function openPin(n){S.pending=n;const isNew=!joined(n);$("pinMsg").textContent="";$("pin1").value="";$("pin2").value="";
+ if(isNew&&n!==ORGANISER&&!joined(ORGANISER)){$("pinBox").hidden=false;$("pinTitle").textContent=`Hi ${n}!`;$("pinHelp").textContent="Ehlana (the organiser) needs to set things up first. Please try again a bit later.";$("pin1").closest(".pinrow").hidden=true;$("pinGo").hidden=true;$("rememberRow").hidden=true;return}
+ $("pin1").closest(".pinrow").hidden=false;$("pinGo").hidden=false;$("rememberRow").hidden=false;
+ const org=n===ORGANISER;$("pinTitle").textContent=isNew?`Welcome, ${n}! Choose a secret PIN`:`Welcome back, ${n}`;
+ $("pinHelp").textContent=org&&isNew?"4 to 8 numbers. You’ll need it to see your assignment and to release the draw. Join before everyone else.":isNew?"4 to 8 numbers. You’ll need it to see your assignment, so pick one you’ll remember and don’t share it.":"Enter your PIN.";
+ $("pin1Label").textContent=isNew?"Choose a PIN":"PIN";$("pin2Wrap").hidden=!isNew;$("pinGo").textContent=isNew?"Join":"Sign in";$("pinBox").hidden=false;$("pin1").focus()}
+function renderAssign(drawn){const b=$("assignBody");b.replaceChildren();
+ const gift=()=>{const d=document.createElement("div");d.innerHTML=`<svg class="gift" viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="34" width="64" height="44" rx="5" fill="#7c1d2b"/><rect x="6" y="24" width="72" height="16" rx="4" fill="#9a2a3a"/><rect x="37" y="24" width="10" height="54" fill="#c9a24a"/><path d="M42 24c-8-14-24-14-22-4 2 7 14 5 22 4zm0 0c8-14 24-14 22-4-2 7-14 5-22 4z" fill="#c9a24a"/></svg>`;return d.firstChild};
+ if(!drawn){const n=NAMES.filter(joined).length;b.append(gift(),el("p",{class:"center",style:"font-weight:700;font-size:19px;margin:0",text:"Your assignment is a secret!"}),
+   el("p",{class:"center muted",text:`The draw hasn’t been released yet. ${n} of ${NAMES.length} people have joined. Once everyone’s in, the organiser will run the draw and you can privately reveal your person here.`}));return}
+ if(!S.draw.pairs[S.me.name]){b.append(el("p",{text:"You weren’t included in this draw. Please contact the organiser."}));return}
+ if(!S.revealed){b.append(gift(),el("p",{class:"center",style:"font-weight:700;font-size:19px;margin:0 0 4px",text:"The draw is done! 🎉"}),el("p",{class:"center muted",text:"Make sure nobody’s peeking over your shoulder."}),
+   el("div",{class:"row",style:"justify-content:center"},el("button",{class:"btn berry",type:"button",id:"revealBtn",disabled:S.busy,text:S.busy?"Unwrapping…":"Reveal who I’m buying for",onclick:reveal})));return}
+ const r=S.revealed;b.append(el("p",{class:"center muted",style:"margin:0",text:"You’re buying a present for"}),el("p",{class:"reveal-name",text:r.to}),el("h3",{style:"margin:6px 0 4px",text:`${r.to}’s wishlist`}));
+ const items=S.recWish===undefined?null:cleanItems(S.recWish?.items);
+ if(items===null)b.append(el("p",{class:"muted",text:"Loading their wishlist…"}));
+ else if(!items.length)b.append(el("p",{class:"empty",text:`${r.to} hasn’t added any ideas yet. Check back later. Their list updates here automatically.`}));
+ else b.append(el("ul",{class:"items"},items.map(it=>itemNode(it,false))));
+ b.append(el("p",{class:"muted small",text:"Budget: up to $50 AUD. Keep it secret until Christmas!"}),el("div",{class:"row"},el("button",{class:"btn",type:"button",text:"Hide",onclick:hideReveal})));
+}
+function hideReveal(){S.revealed=null;if(S.recUnsub){S.recUnsub();S.recUnsub=null}S.recWish=undefined;render()}
+function renderWish(){const ul=$("wishItems");ul.replaceChildren();const items=cleanItems(S.myWish?.items);
+ if(!items.length)ul.append(el("li",{class:"empty",text:"Nothing on your list yet."}));else items.forEach(it=>ul.append(itemNode(it,true)))}
+function renderOrg(drawn){const isOrg=S.me&&S.me.name===ORGANISER;$("org").hidden=!isOrg;if(!isOrg)return;const ul=$("orgList");ul.replaceChildren();
+ for(const n of NAMES)ul.append(el("li",{},el("span",{},el("strong",{text:n})," ",joined(n)?el("span",{class:"ok",text:"joined ✓"}):el("span",{class:"wait",text:"waiting"}))));
+ const box=$("drawBox");box.replaceChildren();
+ if(drawn){box.append(el("p",{class:"notice",text:`The draw is locked (released ${new Date(S.draw.drawnAt).toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"})}). ${NAMES.length} sealed assignments, one per person, with couples kept apart. It can’t be redrawn.`}));return}
+ const missing=NAMES.filter(n=>!joined(n));
+ if(!S.drawConfirm)box.append(el("p",{text:missing.length?`Waiting for ${missing.join(", ")}. The draw unlocks when everyone has joined.`:"Everyone has joined. Give people time to add wishlists, then release the draw."}),
+  el("button",{class:"btn berry",type:"button",disabled:!!missing.length||S.drawing,text:"Run & release the draw",onclick:()=>{S.drawConfirm=true;render()}}));
+ else box.append(el("div",{class:"confirm"},el("p",{style:"margin-top:0",text:`This draws names for all ${NAMES.length} people (couples kept apart) and locks the result permanently. Nobody, including you, will be able to see the pairs. Ready?`}),
+  el("div",{class:"row"},el("button",{class:"btn berry",type:"button",disabled:S.drawing,text:S.drawing?"Drawing…":"Yes, run the draw",onclick:runDraw}),el("button",{class:"btn",type:"button",disabled:S.drawing,text:"Not yet",onclick:()=>{S.drawConfirm=false;render()}}))))}
+
+/* ---------- sign in / join ---------- */
+async function unlock(name,pin){const p=S.people[name]||await S.store.get(`people/${name}`);if(!p)throw new Error("notjoined");
+ const key=await pinKey(pin,p.salt);let priv,wish;try{priv=await aesDec(key,p.encPriv);wish=await aesDec(key,p.encWish)}catch{throw new Error("badpin")}
+ return{name,priv,wishId:wish.id}}
+function signedIn(me,pin,keep){S.me=me;remember.set(keep?{name:me.name,pin}:null);$("pinBox").hidden=true;S.pending=null;status("");
+ if(S.wishUnsub)S.wishUnsub();S.wishUnsub=S.store.watch(`wishlists/${me.wishId}`,d=>{S.myWish=d;renderWish()},()=>{});render()}
+$("pinBack").onclick=()=>{S.pending=null;$("pinBox").hidden=true};
+$("pinBox").addEventListener("submit",async ev=>{ev.preventDefault();const n=S.pending;if(!n||S.busy)return;
+ const pin=$("pin1").value.trim();const msg=t=>{$("pinMsg").textContent=t};
+ if(!/^\d{4,8}$/.test(pin)){msg("Your PIN needs to be 4 to 8 numbers.");return}
+ const isNew=!joined(n);if(isNew&&$("pin2").value.trim()!==pin){msg("The two PINs don’t match. Try again.");return}
+ S.busy=true;$("pinGo").disabled=true;msg("");$("pinGo").textContent=isNew?"Setting up…":"Checking…";
+ try{
+  if(!isNew){signedIn(await unlock(n,pin),pin,$("remember").checked);return}
+  const keys=await makeKeys();const salt=b64(rand(16));const key=await pinKey(pin,salt);const wishId=hex(rand(16));
+  const orgPub=n===ORGANISER?keys.pub:(S.people[ORGANISER]?.pub);if(!orgPub)throw new Error("noorg");
+  const doc={name:n,pub:keys.pub,salt,encPriv:await aesEnc(key,keys.priv),encWish:await aesEnc(key,{id:wishId}),wishForOrg:await seal(orgPub,{w:wishId}),joinedAt:new Date().toISOString()};
+  await S.store.set(`wishlists/${wishId}`,{items:[],updatedAt:new Date().toISOString()});
+  await S.store.createDoc(`people/${n}`,doc);
+  S.people={...S.people,[n]:doc};signedIn({name:n,priv:keys.priv,wishId},pin,$("remember").checked);
+ }catch(e){console.error(e);msg(e.message==="badpin"?"That PIN isn’t right. Try again.":e.code==="exists"?`${n} has already joined. Tap the name again to sign in.`:e.message==="noorg"?"Ehlana needs to set up her name first.":"Something went wrong. Check your internet and try again.")}
+ finally{S.busy=false;$("pinGo").disabled=false;$("pinGo").textContent=joined(n)?"Sign in":"Join";render()}});
+$("signOut").onclick=()=>{remember.set(null);S.me=null;S.myWish=null;S.drawConfirm=false;if(S.wishUnsub){S.wishUnsub();S.wishUnsub=null}hideReveal()};
+
+/* ---------- wishlist ---------- */
+let wq=Promise.resolve();
+function saveItems(items){const prev=S.myWish;S.myWish={...(S.myWish||{}),items};renderWish();$("saveState").textContent="Saving…";const id=S.me.wishId;
+ wq=wq.then(()=>S.store.set(`wishlists/${id}`,{items,updatedAt:new Date().toISOString()}))
+  .then(()=>{$("saveState").textContent="Saved ✓ Your Secret Santa will see this."}).catch(e=>{S.myWish=prev;renderWish();$("saveState").textContent="";saveErr(e)});return wq}
+$("wishForm").addEventListener("submit",ev=>{ev.preventDefault();if(!S.me)return;
+ const item=$("fItem").value.trim(),details=$("fDetails").value.trim(),link=normLink($("fLink").value);
+ if(!item){$("saveState").textContent="Give your gift idea a name first.";$("fItem").focus();return}
+ if(link===null){$("saveState").textContent="That link doesn’t look right. Paste the full web address, or leave it blank.";$("fLink").focus();return}
+ const items=cleanItems(S.myWish?.items);
+ if(S.editId){const i=items.findIndex(x=>x.id===S.editId);if(i>=0)items[i]={...items[i],item,details,link}}
+ else{if(items.length>=30){$("saveState").textContent="That’s a generous list! 30 ideas is the limit.";return}items.push({id:Date.now().toString(36)+randInt(1e6).toString(36),item,details,link})}
+ cancelEdit();saveItems(items)});
+function startEdit(id){const it=cleanItems(S.myWish?.items).find(x=>x.id===id);if(!it)return;S.editId=id;$("fItem").value=it.item;$("fDetails").value=it.details;$("fLink").value=it.link;
+ $("fSubmit").textContent="Save changes";$("fCancel").hidden=false;$("fItem").focus()}
+function cancelEdit(){S.editId=null;$("wishForm").reset();$("fSubmit").textContent="Add to wishlist";$("fCancel").hidden=true}
+$("fCancel").onclick=cancelEdit;
+function removeItem(id){if(S.editId===id)cancelEdit();saveItems(cleanItems(S.myWish?.items).filter(x=>x.id!==id))}
+
+/* ---------- reveal & draw ---------- */
+async function reveal(){if(S.busy)return;S.busy=true;render();
+ try{const r=await unseal(S.me.priv,S.draw.pairs[S.me.name]);S.revealed=r;S.recWish=undefined;if(S.recUnsub)S.recUnsub();
+  S.recUnsub=S.store.watch(`wishlists/${r.w}`,d=>{S.recWish=d;render()},()=>{S.recWish=null;render()});
+ }catch(e){console.error(e);status("Your assignment couldn’t be unlocked. Try signing out and back in with your PIN.",true)}finally{S.busy=false;render()}}
+async function runDraw(){if(S.drawing)return;S.drawing=true;render();
+ try{if(NAMES.some(n=>!joined(n)))throw new Error("Not everyone has joined yet.");
+  if(await S.store.get("draw/main"))throw new Error("A draw already exists.");
+  const wish={};for(const n of NAMES)wish[n]=(await unseal(S.me.priv,S.people[n].wishForOrg)).w;
+  const p=drawPerm(NAMES);if(!validDraw(NAMES,p))throw new Error("Draw check failed.");
+  const pairs={};for(let i=0;i<NAMES.length;i++){const g=NAMES[i],r=NAMES[p[i]];pairs[g]=await seal(S.people[g].pub,{to:r,w:wish[r]})}
+  await S.store.createDoc("draw/main",{locked:true,count:NAMES.length,drawnAt:new Date().toISOString(),pairs});
+  S.drawConfirm=false;status("The draw is done and locked! Everyone can now reveal their person.");
+ }catch(e){console.error(e);status(e.code==="exists"?"A draw already exists.":(e.message||"The draw didn’t complete."),true)}finally{S.drawing=false;render()}}
+
+/* ---------- connect ---------- */
+(async()=>{
+ const giveUp=setTimeout(()=>{if(!S.peopleLoaded)status("Still connecting… check your internet connection.",true)},10000);
+ try{S.store=window.__MOCK_STORE?window.__MOCK_STORE():FIREBASE_CONFIG&&FIREBASE_CONFIG.projectId?await firebaseStore(FIREBASE_CONFIG):null}catch(e){console.error(e)}
+ if(!S.store){clearTimeout(giveUp);status("This site isn’t connected to its database yet. (Organiser: paste the Firebase config at the top of the file.)",true);return}
+ S.store.watchCol("people",m=>{S.people=m;if(!S.peopleLoaded){S.peopleLoaded=true;clearTimeout(giveUp);if(/^(Opening|Still)/.test($("status").textContent))status("");autoSignIn()}render()},e=>{console.error(e);clearTimeout(giveUp);status("Couldn’t load the Secret Santa list. Please refresh the page.",true)});
+ S.store.watch("draw/main",d=>{S.draw=d;render()},()=>{});
+})();
+async function autoSignIn(){const r=remember.get();if(!r||!S.people[r.name])return;try{signedIn(await unlock(r.name,r.pin),r.pin,true)}catch{remember.set(null)}}
+}
+</script>
+</body>
+</html>
