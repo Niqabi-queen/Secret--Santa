@@ -107,7 +107,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:14p
     <h1>🎄 FAMILY SECRET SANTA 🎄</h1>
     <p class="welcome">“It’s the most wonderful time of the year! Let’s make Christmas extra special with a little mystery, thoughtful gifts and festive fun.”</p>
     <div class="stats">
-      <div class="stat"><b>8</b><span>Participants</span></div>
+      <div class="stat"><b>6</b><span>Participants</span></div>
       <div class="stat"><b>$50</b><span>Gift limit (AUD)</span></div>
       <div class="stat"><b id="cdNum">–</b><span id="cdLabel">Days until Christmas</span></div>
     </div>
@@ -206,9 +206,9 @@ const FIREBASE_CONFIG = {
 };
 /* ================================================================================== */
 {
-const NAMES=["Ciara","Sheldon","Jess","Mum","Darren","Ehlana","Nana","John"];
+const NAMES=["Ciara","Sheldon","Jess","Mum","Darren","Ehlana"];
 const ORGANISER="Ehlana";
-const COUPLES=[["Nana","John"],["Mum","Darren"],["Sheldon","Jess"]];
+const COUPLES=[["Mum","Darren"],["Sheldon","Jess"]];
 const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c);return e};
 const S={store:null,people:{},peopleLoaded:false,draw:undefined,me:null,myWish:null,revealed:null,recWish:undefined,recUnsub:null,wishUnsub:null,pending:null,editId:null,drawConfirm:false,drawing:false,busy:false};
